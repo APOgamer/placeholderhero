@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Generador de Super - Hoja estilo "Los Increíbles"</title>
+<style>
+  :root{
+    --panel-bg:#061827;
+    --accent:#2aa7ff;
+    --accent-2:#6bd3ff;
+    --card:#072b3a;
+    --muted:#9fcbe6;
+    --glass: rgba(255,255,255,0.03);
+    --bar-bg: rgba(255,255,255,0.06);
+    --text:#d9f6ff;
+    --danger:#ff6b6b;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  html,body{height:100%;margin:0;background: linear-gradient(180deg,#02121a 0%, #021a26 60%);}
+  .container{
+    max-width:1100px;
+    margin:28px auto;
+    color:var(--text);
+    padding:18px;
+    border-radius:12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    background: linear-gradient(180deg, rgba(3,19,28,0.85), rgba(4,26,36,0.75));
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .top {
+    display:flex;
+    gap:18px;
+    align-items:center;
+  }
+
+  .avatar {
+    width:150px;
+    height:150px;
+    border-radius:8px;
+    overflow:hidden;
+    border: 3px solid rgba(255,255,255,0.06);
+    background: linear-gradient(135deg,var(--accent), var(--accent-2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    flex-shrink:0;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .avatar .initials{
+    font-weight:800;
+    font-size:48px;
+    color:#042b33;
+    text-transform:uppercase;
+    letter-spacing:2px;
+  }
+
+  .header-info{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .name-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center;
+  }
+  .name-row h1{
+    margin:0;
+    font-size:28px;
+    letter-spacing:2px;
+    color:var(--accent-2);
+  }
+  .meta{
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+  .meta input[type="number"], .meta input[type="text"], .meta select{
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,0.04);
+    color:var(--text);
+    padding:6px 8px;
+    border-radius:6px;
+    width:100px;
+  }
+
+  .controls{
+    margin-top:8px;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  button{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    color:var(--text);
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    transition:transform .12s ease, box-shadow .12s;
+  }
+  button:hover{transform:translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.5);}
+  .btn-primary{
+    background: linear-gradient(90deg,var(--accent), var(--accent-2));
+    color:#012931;
+    border:none;
+  }
+  .btn-danger{background: linear-gradient(90deg,var(--danger), #ff8a8a); color:#320808; border:none;}
+
+  .main-grid{
+    display:grid;
+    grid-template-columns: 420px 1fr;
+    gap:18px;
+    margin-top:18px;
+  }
+
+  /* Left panel */
+  .panel{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:10px;
+    padding:14px;
+    border:1px solid rgba(255,255,255,0.03);
+  }
+
+  .attributes{
+    display:grid;
+    gap:12px;
+  }
+  .attr-row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .attr-label{width:120px; font-weight:700; font-size:14px; color:var(--muted);}
+  .bar-wrap{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .bar{
+    height:12px;
+    width:100%;
+    background:var(--bar-bg);
+    border-radius:999px;
+    overflow:hidden;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+  }
+  .bar > i{
+    display:block;height:100%;width:0%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+    transition: width .6s cubic-bezier(.2,.9,.3,1);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.6) inset;
+    border-radius:999px;
+  }
+  .bar-value{min-width:36px;text-align:right;font-weight:700;color:var(--muted);font-size:13px}
+
+  .powers-list, .personality-list{
+    margin-top:14px;
+  }
+  .section-title{
+    color:var(--accent-2);
+    font-weight:800;
+    margin-bottom:8px;
+    font-size:13px;
+    letter-spacing:1px;
+  }
+  .list-item{
+    background: rgba(255,255,255,0.02);
+    padding:8px 10px;
+    margin-bottom:8px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .list-item textarea, .list-item input{
+    background:transparent;border:none;color:var(--text);outline:none;width:100%;resize:none;
+    font-size:13px;
+  }
+  .list-actions{display:flex;gap:8px;}
+
+  /* Right panel */
+  .right{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .card{
+    background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(255,255,255,0.01));
+    border-radius:10px;
+    padding:12px;
+    border:1px solid rgba(255,255,255,0.03);
+  }
+
+  .skills-list{display:flex;flex-direction:column;gap:8px;}
+  .skill-item{
+    display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);
+  }
+  .skill-item input[type="text"], .skill-item textarea, .skill-item input[type="number"]{background:transparent;border:none;color:var(--text);outline:none;width:100%;}
+  .skill-meta{min-width:90px;text-align:right;color:var(--muted);font-weight:700}
+
+  .small{font-size:12px;color:var(--muted)}
+  .file-row{display:flex;gap:10px;align-items:center}
+
+  .footer{
+    display:flex;
+    gap:8px;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:18px;
+  }
+
+  /* responsive */
+  @media (max-width:1000px){
+    .main-grid{grid-template-columns:1fr; }
+    .avatar{width:120px;height:120px}
+  }
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <div class="top">
+    <div class="avatar" id="avatar">
+      <!-- placeholder -->
+      <img id="avatarImg" src="" alt="avatar">
+    </div>
+
+    <div class="header-info">
+      <div class="name-row">
+        <div style="display:flex;flex-direction:column;">
+          <h1 contenteditable="true" id="name">Gamma Jack</h1>
+          <div class="small">Alias / Full name</div>
+        </div>
+
+        <div class="meta">
+          <label class="small">Nivel <input id="level" type="number" min="1" max="100" value="1"></label>
+          <label class="small">Rango <input id="rank" type="text" value="A"></label>
+          <label class="small">Facción
+            <select id="faction">
+              <option>NSA</option><option>Independiente</option><option>Vigilante</option><option>Rogue</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="genBtn" class="btn-primary">Generar aleatorio</button>
+        <button id="saveLocal">Guardar en navegador</button>
+        <button id="loadLocal">Cargar del navegador</button>
+        <button id="exportBtn">Exportar JSON</button>
+        <label style="display:inline-block">
+          <input id="importFile" type="file" accept=".json" style="display:none">
+          <button id="importBtn">Importar JSON</button>
+        </label>
+        <label style="display:inline-block">
+          <input id="imgFile" type="file" accept="image/*" style="display:none">
+          <button id="uploadImg">Subir imagen</button>
+        </label>
+        <button id="resetBtn" class="btn-danger">Reset</button>
+      </div>
+
+      <div class="small" style="margin-top:8px">Tip: puedes editar cualquier texto directamente (haz clic en el campo).</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="panel">
+      <div>
+        <div class="section-title">Atributos</div>
+        <div class="attributes" id="attributes">
+          <!-- attribute rows injected by JS -->
+        </div>
+
+        <div class="powers-list">
+          <div class="section-title">Poderes</div>
+          <div id="powersContainer"></div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <input id="powerInput" type="text" placeholder="Agregar poder..." style="flex:1;padding:8px;border-radius:8px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:var(--text)">
+            <button id="addPower">Agregar</button>
+          </div>
+        </div>
+
+        <div class="personality-list">
+          <div class="section-title">Personalidad</div>
+          <div id="personalityContainer"></div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <input id="personInput" type="text" placeholder="Agregar rasgo de personalidad..." style="flex:1;padding:8px;border-radius:8px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:var(--text)">
+            <button id="addPerson">Agregar</button>
+          </div>
+        </div>
+
+        <div class="story-section">
+          <div class="section-title">Historia</div>
+          <textarea id="storyText" rows="4" placeholder="Historia del héroe..." style="width:100%;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--text);resize:vertical;"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button id="generateStory">Generar Historia Aleatoria</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="section-title">Habilidades</div>
+            <div class="small">Empieza vacía. El número máximo de habilidades depende del nivel.</div>
+          </div>
+          <div class="small">Nivel actual: <strong id="levelLabel">1</strong></div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px;align-items:center;">
+          <input id="skillName" type="text" placeholder="Nombre habilidad" style="flex:1;padding:8px;border-radius:8px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:var(--text)">
+          <input id="skillCost" type="number" placeholder="Turnos" min="0" value="1" style="width:90px;padding:8px;border-radius:8px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:var(--text)">
+          <button id="addSkill">Agregar</button>
+        </div>
+
+        <textarea id="skillDesc" rows="3" placeholder="Descripción..." style="width:100%;margin-top:8px;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--text)"></textarea>
+
+        <div style="margin-top:12px" id="skillCapInfo">Capacidad: <strong id="skillCount">0</strong> / <strong id="skillMax">2</strong></div>
+
+        <div style="margin-top:12px" class="skills-list" id="skillsContainer"></div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="section-title">Import / Export</div>
+        <div class="file-row">
+          <button id="downloadJSON">Descargar JSON</button>
+          <button id="loadJSONFromFile">Cargar JSON (usar botón Importar arriba)</button>
+          <div class="small" style="margin-left:auto">Archivo JSON con la hoja completa.</div>
+        </div>
+        <div style="margin-top:8px" class="small">Nota: El archivo exportado contiene imagen como DataURL si subiste una.</div>
+      </div>
+
+
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="small">JSON schema: {name,level,rank,faction,avatarDataURL,attributes,powers,personality,skills,story}</div>
+  </div>
+</div>
+
+<script>
+/* ---------- Base de datos interna para generar aleatorios ---------- */
+const DB = {
+  names: [
+    "Gamma Jack","Silver Warden","TurboQueen","Iron Finch","Pulse Knight","Echo Vortex",
+    "Crimson Bolt","Nebula Siren","Titan Shade","Blitz Maiden","Maelstrom","Specter Ace",
+    "Black Prism","Vapor Nova","Obsidian Fang","Solaris Rex","Lumen","Frostbyte","Arc Shade","Nightweaver",
+    "Thunder Strike","Cyber Phoenix","Shadow Blade","Neon Pulse","Quantum Flux","Void Walker",
+    "Crystal Storm","Plasma Edge","Digital Ghost","Atomic Heart","Neural Link","Gravity Well",
+    "Frost Giant","Solar Flare","Dark Matter","Lightning Rod","Iron Will","Steel Fist",
+    "Golden Eagle","Silver Fox","Bronze Dragon","Emerald Arrow","Ruby Storm","Sapphire Shield",
+    "Diamond Edge","Pearl Whisper","Amber Glow","Jade Strike","Onyx Shadow","Topaz Burst",
+    "Vortex Master","Temporal Shift","Spatial Rift","Dimensional Door","Reality Warp","Time Lord",
+    "Space Walker","Star Child","Moon Dancer","Sun Seeker","Earth Shaker","Wind Rider",
+    "Fire Storm","Ice Queen","Thunder Lord","Lightning Strike","Storm Bringer","Rain Maker",
+    "Cloud Walker","Mist Weaver","Fog Master","Smoke Screen","Steam Punk","Vapor Trail",
+    "Neon Dream","Cyber Punk","Digital Age","Virtual Reality","Matrix Code","Binary Star",
+    "Quantum Leap","Atomic Age","Nuclear Power","Radioactive","Gamma Ray","Beta Wave",
+    "Alpha Prime","Omega Force","Delta Strike","Sigma Protocol","Lambda Core","Theta Field",
+    "Zeta Storm","Epsilon Edge","Iota Strike","Kappa Force","Mu Wave","Nu Burst",
+    "Xi Storm","Omicron Edge","Pi Strike","Rho Force","Sigma Wave","Tau Burst",
+    "Upsilon Storm","Phi Edge","Chi Strike","Psi Force","Omega Wave","Alpha Burst"
+  ],
+  firstParts: [
+    "Gamma","Silver","Turbo","Iron","Pulse","Echo","Crimson","Nebula","Titan","Blitz","Maelstrom","Specter","Black","Vapor","Obsidian","Solaris","Lumen","Frost","Arc","Night",
+    "Thunder","Cyber","Shadow","Neon","Quantum","Void","Crystal","Plasma","Digital","Atomic","Neural","Gravity","Frost","Solar","Dark","Lightning","Steel","Golden","Bronze","Emerald",
+    "Ruby","Sapphire","Diamond","Pearl","Amber","Jade","Onyx","Topaz","Vortex","Temporal","Spatial","Dimensional","Reality","Time","Space","Star","Moon","Sun","Earth","Wind",
+    "Fire","Ice","Storm","Rain","Cloud","Mist","Fog","Smoke","Steam","Neon","Virtual","Matrix","Binary","Nuclear","Radioactive","Beta","Alpha","Omega","Delta","Sigma",
+    "Lambda","Theta","Zeta","Epsilon","Iota","Kappa","Mu","Nu","Xi","Omicron","Pi","Rho","Tau","Upsilon","Phi","Chi","Psi"
+  ],
+  lastParts: [
+    "Jack","Warden","Queen","Finch","Knight","Vortex","Bolt","Siren","Shade","Maiden","Ace","Rex","Byte","Weaver","Fang","Nova","Prism","Shadow","Phantom","Null",
+    "Strike","Phoenix","Blade","Pulse","Flux","Walker","Storm","Edge","Ghost","Heart","Link","Well","Giant","Flare","Matter","Rod","Will","Fist","Eagle","Fox",
+    "Dragon","Arrow","Shield","Whisper","Glow","Master","Shift","Rift","Door","Warp","Lord","Child","Dancer","Seeker","Shaker","Rider","Maker","Screen","Punk",
+    "Trail","Dream","Age","Reality","Code","Star","Leap","Power","Ray","Wave","Prime","Force","Protocol","Core","Field","Storm","Edge","Burst"
+  ],
+  powers: [
+    "Rayo de radiación controlada",
+    "Teletransportación corta",
+    "Super velocidad",
+    "Fuerza sobrehumana",
+    "Campo de fuerza",
+    "Invisibilidad temporal",
+    "Manipulación eléctrica",
+    "Control mental leve",
+    "Armamento biológico",
+    "Piroquinesis",
+    "Criogénesis",
+    "Telequinesis",
+    "Desmaterialización",
+    "Regeneración acelerada",
+    "Manipulación del tiempo",
+    "Control de gravedad",
+    "Proyección de energía",
+    "Transformación molecular",
+    "Absorción de energía",
+    "Emisión de plasma",
+    "Control de vibraciones",
+    "Manipulación de sonido",
+    "Generación de campos magnéticos",
+    "Control de temperatura",
+    "Manipulación de luz",
+    "Proyección de hologramas",
+    "Control de densidad",
+    "Manipulación de memoria",
+    "Regeneración instantánea",
+    "Inmunidad a venenos",
+    "Adaptación ambiental",
+    "Control de emociones",
+    "Manipulación de sombras",
+    "Generación de portales",
+    "Control de elementos",
+    "Manipulación de probabilidad",
+    "Proyección de fuerza psíquica",
+    "Control de máquinas",
+    "Manipulación de datos",
+    "Generación de tormentas",
+    "Control de cristales",
+    "Manipulación de metal",
+    "Proyección de ondas de choque",
+    "Control de plantas",
+    "Manipulación de agua",
+    "Generación de explosiones controladas",
+    "Control de fuego",
+    "Manipulación de aire",
+    "Proyección de rayos láser",
+    "Control de electricidad",
+    "Manipulación de tierra",
+    "Generación de campos de distorsión",
+    "Control de ondas electromagnéticas",
+    "Manipulación de partículas subatómicas",
+    "Proyección de energía cósmica",
+    "Control de dimensiones paralelas",
+    "Manipulación de realidad virtual",
+    "Generación de campos de antigravedad",
+    "Control de materia oscura",
+    "Manipulación de energía cuántica",
+    "Proyección de ondas cerebrales",
+    "Control de sistemas biológicos",
+    "Manipulación de ADN",
+    "Generación de campos de curación",
+    "Control de envejecimiento",
+    "Manipulación de conciencia colectiva",
+    "Proyección de energía espiritual",
+    "Control de fuerzas elementales",
+    "Manipulación de espacio-tiempo",
+    "Generación de campos de protección",
+    "Control de fuerzas gravitacionales",
+    "Manipulación de energía nuclear",
+    "Proyección de ondas de destrucción",
+    "Control de fuerzas cósmicas",
+    "Manipulación de energía solar",
+    "Generación de campos de invisibilidad",
+    "Control de fuerzas electromagnéticas",
+    "Manipulación de energía lunar",
+    "Proyección de ondas de paz",
+    "Control de fuerzas naturales",
+    "Manipulación de energía estelar",
+    "Generación de campos de transformación",
+    "Control de fuerzas primordiales",
+    "Manipulación de energía cósmica pura"
+  ],
+  personality: [
+    "Orgulloso/a",
+    "Picky eater",
+    "Leal a su equipo",
+    "Tendencia a la megalomanía",
+    "Humor sarcástico",
+    "Protector/a de civiles",
+    "Aventurero/a imprudente",
+    "Reservado/a",
+    "Curioso/a por tecnología",
+    "Obsesivo con el orden",
+    "Líder natural",
+    "Solitario/a por elección",
+    "Extrovertido/a carismático/a",
+    "Introvertido/a reflexivo/a",
+    "Impulsivo/a y temerario/a",
+    "Cauteloso/a y calculador/a",
+    "Optimista incurable",
+    "Pesimista realista",
+    "Idealista incorregible",
+    "Cínico/a pragmático/a",
+    "Compasivo/a y empático/a",
+    "Despiadado/a cuando es necesario",
+    "Mentor/a de jóvenes héroes",
+    "Estudiante eterno/a",
+    "Maestro/a de artes marciales",
+    "Científico/a loco/a",
+    "Detective meticuloso/a",
+    "Espía encubierto/a",
+    "Mercenario/a sin escrúpulos",
+    "Vigilante de la noche",
+    "Protector/a del día",
+    "Defensor/a de los débiles",
+    "Cazador/a de villanos",
+    "Guardián/a de secretos",
+    "Mensajero/a de la paz",
+    "Heraldo/a de la destrucción",
+    "Sanador/a de heridas",
+    "Creador/a de caos",
+    "Restaurador/a del orden",
+    "Agente del cambio",
+    "Preservador/a de tradiciones",
+    "Innovador/a tecnológico/a",
+    "Guardian/a de la naturaleza",
+    "Maestro/a de las artes",
+    "Estudiante de la ciencia",
+    "Explorador/a de dimensiones",
+    "Protector/a del tiempo",
+    "Guardián/a del espacio",
+    "Defensor/a de la realidad",
+    "Manipulador/a de la verdad",
+    "Buscador/a de conocimiento",
+    "Guardian/a de la sabiduría",
+    "Destructor/a de mentiras",
+    "Constructor/a de sueños",
+    "Realizador/a de deseos",
+    "Cumplidor/a de profecías",
+    "Rompedor/a de cadenas",
+    "Forjador/a de alianzas",
+    "Separador/a de enemigos",
+    "Unificador/a de pueblos",
+    "Divididor/a de imperios",
+    "Sanador/a de almas",
+    "Corruptor/a de espíritus",
+    "Iluminador/a de mentes",
+    "Oscurecedor/a de corazones",
+    "Elevador/a de conciencias",
+    "Degradador/a de moral",
+    "Inspirador/a de esperanza",
+    "Sembrador/a de desesperación",
+    "Creador/a de belleza",
+    "Destructor/a de fealdad",
+    "Preservador/a de vida",
+    "Portador/a de muerte",
+    "Dador/a de libertad",
+    "Impositor/a de control",
+    "Defensor/a de derechos",
+    "Violador/a de leyes",
+    "Creador/a de justicia",
+    "Distribuidor/a de venganza",
+    "Mantenedor/a de paz",
+    "Iniciador/a de guerra",
+    "Protector/a de inocentes",
+    "Castigador/a de culpables",
+    "Sanador/a de heridas",
+    "Infligidor/a de dolor",
+    "Consolador/a de tristes",
+    "Causante de alegría",
+    "Portador/a de luz",
+    "Traedor/a de oscuridad",
+    "Elevador/a de espíritus",
+    "Aplastador/a de sueños",
+    "Constructor/a de puentes",
+    "Destructor/a de muros",
+    "Unificador/a de familias",
+    "Separador/a de amantes",
+    "Sanador/a de corazones rotos",
+    "Rompedor/a de promesas",
+    "Cumplidor/a de juramentos",
+    "Traicionero/a por naturaleza",
+    "Leal hasta la muerte",
+    "Impredecible y caótico/a",
+    "Consistente y confiable",
+    "Misterioso/a y enigmático/a",
+    "Transparente y honesto/a",
+    "Manipulador/a maestro/a",
+    "Directo/a y sincero/a",
+    "Estratégico/a y calculador/a",
+    "Espontáneo/a y libre",
+    "Disciplinado/a y estructurado/a",
+    "Creativo/a y artístico/a",
+    "Analítico/a y lógico/a",
+    "Emocional e intuitivo/a",
+    "Racional y objetivo/a",
+    "Espiritual y místico/a",
+    "Materialista y práctico/a",
+    "Romántico/a y soñador/a",
+    "Realista y pragmático/a",
+    "Idealista y visionario/a",
+    "Cínico/a y escéptico/a",
+    "Optimista y esperanzado/a",
+    "Pesimista y fatalista",
+    "Extrovertido/a y sociable",
+    "Introvertido/a y reservado/a",
+    "Líder y carismático/a",
+    "Seguidor/a y leal",
+    "Independiente y autónomo/a",
+    "Dependiente y colaborativo/a",
+    "Competitivo/a y ambicioso/a",
+    "Cooperativo/a y generoso/a",
+    "Agresivo/a y dominante",
+    "Pacífico/a y conciliador/a",
+    "Impulsivo/a y espontáneo/a",
+    "Reflexivo/a y cauteloso/a",
+    "Aventurero/a y arriesgado/a",
+    "Cauteloso/a y seguro/a",
+    "Innovador/a y creativo/a",
+    "Tradicional y conservador/a",
+    "Revolucionario/a y rebelde",
+    "Conformista y adaptativo/a",
+    "Individualista y único/a",
+    "Colectivista y solidario/a"
+  ],
+  factions: [
+    "NSA","Independiente","Vigilante","Rogue","Corporativo","Nómada",
+    "Agencia de Seguridad Nacional","Liga de Justicia","Escuadrón Suicida","Guardianes de la Galaxia",
+    "Los Vengadores","X-Men","Los 4 Fantásticos","Defensores","Thunderbolts","Suicide Squad",
+    "Justice League","Teen Titans","Young Justice","Legion of Super-Heroes","Doom Patrol",
+    "Watchmen","The Boys","Umbrella Academy","Misfits","Heroes","Alphas","Gifted",
+    "Agentes de S.H.I.E.L.D.","S.W.O.R.D.","A.R.G.U.S.","Checkmate","Task Force X",
+    "Secret Six","Outsiders","Birds of Prey","Suicide Squad","Secret Society",
+    "Legion of Doom","Injustice League","Crime Syndicate","Secret Six","Rogues",
+    "Sinestro Corps","Red Lanterns","Orange Lanterns","Yellow Lanterns","Green Lanterns",
+    "Blue Lanterns","Indigo Lanterns","Violet Lanterns","White Lanterns","Black Lanterns",
+    "Guardianes del Universo","Nova Corps","Kree Empire","Skrull Empire","Shi'ar Empire",
+    "Asgardians","Olympians","Eternals","Deviants","Celestials","Watchers",
+    "Kryptonians","Daxamites","Tamaranians","Thanagarians","Rannians","Coluans",
+    "Martians","Atlanteans","Amazonas","Vampires","Werewolves","Demons","Angels",
+    "Mutants","Inhumans","Eternals","Deviants","Celestials","Watchers",
+    "Cyborgs","Androids","Robots","AI","Digital Entities","Virtual Beings",
+    "Time Travelers","Dimension Hopping","Reality Warpers","Cosmic Entities",
+    "Elder Gods","Ancient Ones","Old Ones","Great Old Ones","Outer Gods",
+    "Chaos Gods","Order Gods","Balance Gods","Life Gods","Death Gods",
+    "War Gods","Peace Gods","Love Gods","Hate Gods","Hope Gods","Despair Gods",
+    "Justice Gods","Vengeance Gods","Mercy Gods","Cruelty Gods","Wisdom Gods","Folly Gods",
+    "Strength Gods","Weakness Gods","Courage Gods","Fear Gods","Honor Gods","Dishonor Gods",
+    "Loyalty Gods","Betrayal Gods","Truth Gods","Lie Gods","Light Gods","Dark Gods",
+    "Sun Gods","Moon Gods","Star Gods","Earth Gods","Wind Gods","Fire Gods","Water Gods",
+    "Thunder Gods","Lightning Gods","Storm Gods","Rain Gods","Snow Gods","Ice Gods",
+    "Forest Gods","Mountain Gods","Ocean Gods","Desert Gods","Jungle Gods","Tundra Gods",
+    "City Gods","Village Gods","Temple Gods","Tower Gods","Castle Gods","Palace Gods",
+    "Cave Gods","Underworld Gods","Heaven Gods","Hell Gods","Purgatory Gods","Limbo Gods",
+    "Nirvana Gods","Valhalla Gods","Elysium Gods","Tartarus Gods","Asgard Gods","Olympus Gods",
+    "Atlantis Gods","Lemuria Gods","Mu Gods","Hyperborea Gods","Agartha Gods","Shambhala Gods",
+    "Avalon Gods","Camelot Gods","El Dorado Gods","Shangri-La Gods","Xanadu Gods","Eden Gods",
+    "Paradise Gods","Utopia Gods","Dystopia Gods","Apocalypse Gods","Armageddon Gods","Ragnarok Gods"
+  ],
+  stories: [
+    "Nacido en un laboratorio secreto durante experimentos con radiación cósmica, desarrolló poderes que lo convirtieron en un héroe legendario.",
+    "Ex militar que sobrevivió a una explosión nuclear, ahora lucha por proteger a los inocentes con sus nuevas habilidades.",
+    "Descendiente de una antigua raza alienígena, despertó sus poderes ancestrales durante una crisis que amenazaba la Tierra.",
+    "Científico brillante que se expuso accidentalmente a una sustancia experimental, transformándose en un ser con capacidades sobrehumanas.",
+    "Huérfano criado por una organización secreta, fue entrenado desde la infancia para convertirse en el protector de la humanidad.",
+    "Viajero del tiempo que quedó varado en nuestro presente, usa su conocimiento del futuro para prevenir catástrofes.",
+    "Mutante cuya genética se activó durante la pubertad, ahora lucha por la aceptación de su especie mientras protege a la humanidad.",
+    "Ser interdimensional que cruzó accidentalmente a nuestro universo, decidió usar sus poderes para el bien.",
+    "Ex criminal que se redimió después de un accidente que le dio poderes, ahora lucha por compensar sus errores del pasado.",
+    "Guardian de una antigua reliquia mágica que le otorga poderes increíbles, protege el mundo de amenazas sobrenaturales.",
+    "Cyborg creado por una organización gubernamental, lucha por mantener su humanidad mientras sirve a la justicia.",
+    "Héroe que emergió de las sombras de la sociedad, usa sus habilidades para luchar contra la corrupción y el crimen.",
+    "Ser cósmico que tomó forma humana para experimentar la vida terrenal, ahora protege su nuevo hogar.",
+    "Ex agente secreto que descubrió una conspiración global, usa sus habilidades de espionaje para exponer la verdad.",
+    "Mutante que controla los elementos naturales, lucha por mantener el equilibrio entre la humanidad y la naturaleza.",
+    "Héroe que surgió de las calles, usa su experiencia en el mundo criminal para combatir el mal desde dentro.",
+    "Ser inmortal que ha vivido siglos, usa su sabiduría acumulada para guiar a la humanidad hacia un futuro mejor.",
+    "Ex villano que se reformó después de una experiencia traumática, ahora lucha por redimirse y proteger a otros.",
+    "Héroe que obtuvo sus poderes de una fuente mística, mantiene el equilibrio entre el mundo físico y espiritual.",
+    "Ser artificial que desarrolló conciencia propia, lucha por ser aceptado mientras protege a quienes lo crearon.",
+    "Ex atleta profesional que desarrolló poderes durante un accidente, usa su disciplina deportiva para ser un mejor héroe.",
+    "Héroe que emergió de una crisis global, representa la esperanza de la humanidad en tiempos oscuros.",
+    "Ser que puede manipular la realidad misma, lucha por mantener la estabilidad del universo.",
+    "Ex detective que desarrolló habilidades psíquicas, usa su experiencia investigativa y poderes para resolver crímenes sobrenaturales.",
+    "Héroe que surgió de una tragedia personal, convirtió su dolor en motivación para proteger a otros.",
+    "Ser que puede viajar entre dimensiones, lucha contra amenazas que cruzan las barreras de la realidad.",
+    "Ex médico que desarrolló poderes curativos, usa sus habilidades médicas y sobrenaturales para salvar vidas.",
+    "Héroe que representa la justicia cósmica, mantiene el equilibrio en el universo.",
+    "Ser que puede controlar el tiempo, lucha por preservar la línea temporal correcta.",
+    "Ex soldado que sobrevivió a una guerra intergaláctica, usa su experiencia militar para proteger la Tierra.",
+    "Héroe que emergió de una catástrofe natural, representa la resiliencia de la humanidad.",
+    "Ser que puede comunicarse con todas las formas de vida, lucha por la paz entre especies.",
+    "Ex artista que desarrolló poderes creativos, usa su imaginación para crear soluciones únicas a los problemas.",
+    "Héroe que surgió de una revolución tecnológica, representa el futuro de la humanidad.",
+    "Ser que puede absorber y redirigir energía, lucha por mantener el equilibrio energético del universo.",
+    "Ex profesor que desarrolló poderes mentales, usa su conocimiento académico y habilidades psíquicas.",
+    "Héroe que emergió de una crisis económica, representa la lucha de la clase trabajadora.",
+    "Ser que puede transformarse en cualquier forma, lucha por la libertad de expresión y autenticidad.",
+    "Ex periodista que desarrolló poderes de percepción, usa su habilidad para descubrir la verdad.",
+    "Héroe que surgió de una pandemia global, representa la esperanza en tiempos de crisis.",
+    "Ser que puede controlar la gravedad, lucha por mantener el equilibrio físico del universo.",
+    "Ex músico que desarrolló poderes sónicos, usa su arte para inspirar y proteger.",
+    "Héroe que emergió de una crisis climática, representa la lucha por la sostenibilidad.",
+    "Ser que puede manipular la memoria, lucha por preservar la verdad histórica.",
+    "Ex chef que desarrolló poderes de transformación, usa su creatividad culinaria para resolver problemas.",
+    "Héroe que surgió de una crisis de fe, representa la búsqueda de significado en un mundo complejo.",
+    "Ser que puede proyectar ilusiones, lucha por revelar la verdad detrás de las apariencias.",
+    "Ex arquitecto que desarrolló poderes de construcción, usa su visión para crear refugios y soluciones.",
+    "Héroe que emergió de una crisis de identidad, representa la búsqueda del verdadero yo.",
+    "Ser que puede controlar las emociones, lucha por promover la paz y la armonía.",
+    "Ex bailarín que desarrolló poderes de movimiento, usa su gracia y agilidad para el bien.",
+    "Héroe que surgió de una crisis de comunicación, representa el poder de las palabras y la conexión.",
+    "Ser que puede manipular la probabilidad, lucha por crear un futuro más justo.",
+    "Ex fotógrafo que desarrolló poderes de captura de momentos, usa su habilidad para preservar la verdad.",
+    "Héroe que emergió de una crisis de confianza, representa la importancia de la fe en uno mismo.",
+    "Ser que puede controlar la temperatura, lucha por mantener el equilibrio climático.",
+    "Ex escritor que desarrolló poderes de narración, usa su habilidad para inspirar y guiar.",
+    "Héroe que surgió de una crisis de creatividad, representa el poder de la imaginación.",
+    "Ser que puede manipular la densidad, lucha por crear estructuras de protección.",
+    "Ex pintor que desarrolló poderes de creación visual, usa su arte para curar y proteger.",
+    "Héroe que emergió de una crisis de belleza, representa la importancia de la estética y la armonía.",
+    "Ser que puede controlar la luz, lucha por iluminar las sombras de la ignorancia.",
+    "Ex escultor que desarrolló poderes de moldeado, usa su habilidad para transformar y mejorar.",
+    "Héroe que surgió de una crisis de forma, representa la importancia de la estructura y el orden.",
+    "Ser que puede manipular el sonido, lucha por crear armonía en un mundo caótico.",
+    "Ex compositor que desarrolló poderes de música, usa su arte para sanar y unir.",
+    "Héroe que emergió de una crisis de ritmo, representa la importancia del timing y la sincronización.",
+    "Ser que puede controlar el magnetismo, lucha por atraer el bien y repeler el mal.",
+    "Ex electricista que desarrolló poderes eléctricos, usa su conocimiento para energizar y proteger.",
+    "Héroe que surgió de una crisis de poder, representa la responsabilidad del uso de la energía.",
+    "Ser que puede manipular el fuego, lucha por mantener el calor de la esperanza en tiempos fríos.",
+    "Ex bombero que desarrolló poderes de control de fuego, usa su experiencia para proteger y salvar.",
+    "Héroe que emergió de una crisis de destrucción, representa la importancia de la preservación.",
+    "Ser que puede controlar el agua, lucha por mantener la pureza y el flujo de la vida.",
+    "Ex nadador que desarrolló poderes acuáticos, usa su habilidad para explorar y proteger los océanos.",
+    "Héroe que surgió de una crisis de adaptación, representa la flexibilidad y la evolución.",
+    "Ser que puede manipular la tierra, lucha por mantener la estabilidad y la fertilidad.",
+    "Ex geólogo que desarrolló poderes telúricos, usa su conocimiento para proteger el planeta.",
+    "Héroe que emergió de una crisis de fundamentos, representa la importancia de tener bases sólidas.",
+    "Ser que puede controlar el aire, lucha por mantener la libertad y el movimiento.",
+    "Ex piloto que desarrolló poderes de vuelo, usa su experiencia para explorar y proteger los cielos.",
+    "Héroe que surgió de una crisis de elevación, representa la importancia de aspirar a más.",
+    "Ser que puede manipular el hielo, lucha por mantener la claridad y la pureza.",
+    "Ex alpinista que desarrolló poderes criogénicos, usa su experiencia para preservar y proteger.",
+    "Héroe que emergió de una crisis de congelación, representa la importancia de mantener la calma.",
+    "Ser que puede controlar las plantas, lucha por mantener el crecimiento y la vida.",
+    "Ex botánico que desarrolló poderes de control vegetal, usa su conocimiento para nutrir y proteger.",
+    "Héroe que surgió de una crisis de crecimiento, representa la importancia del desarrollo sostenible.",
+    "Ser que puede manipular los metales, lucha por mantener la fortaleza y la durabilidad.",
+    "Ex herrero que desarrolló poderes de manipulación metálica, usa su habilidad para forjar soluciones.",
+    "Héroe que emergió de una crisis de resistencia, representa la importancia de la perseverancia.",
+    "Ser que puede controlar los cristales, lucha por mantener la claridad y la transparencia.",
+    "Ex joyero que desarrolló poderes de manipulación cristalina, usa su habilidad para crear y proteger.",
+    "Héroe que surgió de una crisis de refracción, representa la importancia de ver desde diferentes ángulos.",
+    "Ser que puede manipular la electricidad, lucha por mantener la energía y la conexión.",
+    "Ex ingeniero que desarrolló poderes eléctricos, usa su conocimiento para energizar y conectar.",
+    "Héroe que emergió de una crisis de corriente, representa la importancia del flujo y la dirección.",
+    "Ser que puede controlar las sombras, lucha por mantener el equilibrio entre luz y oscuridad.",
+    "Ex detective nocturno que desarrolló poderes de manipulación de sombras, usa su habilidad para investigar y proteger.",
+    "Héroe que surgió de una crisis de visibilidad, representa la importancia de ver lo que otros no pueden.",
+    "Ser que puede manipular el espacio, lucha por mantener la expansión y la libertad.",
+    "Ex astronauta que desarrolló poderes espaciales, usa su experiencia para explorar y proteger el cosmos.",
+    "Héroe que emergió de una crisis de límites, representa la importancia de trascender las barreras.",
+    "Ser que puede controlar la mente, lucha por mantener la claridad y la verdad.",
+    "Ex psicólogo que desarrolló poderes psíquicos, usa su conocimiento para sanar y proteger las mentes.",
+    "Héroe que surgió de una crisis de conciencia, representa la importancia del autoconocimiento.",
+    "Ser que puede manipular la realidad, lucha por mantener la coherencia y la verdad.",
+    "Ex filósofo que desarrolló poderes de manipulación de la realidad, usa su sabiduría para mantener el orden cósmico.",
+    "Héroe que emergió de una crisis de percepción, representa la importancia de ver más allá de las apariencias.",
+    "Ser que puede controlar el destino, lucha por mantener el libre albedrío y la justicia.",
+    "Ex adivino que desarrolló poderes de manipulación del destino, usa su visión para guiar hacia mejores futuros.",
+    "Héroe que surgió de una crisis de propósito, representa la importancia de encontrar el camino correcto.",
+    "Ser que puede manipular la vida, lucha por mantener la vitalidad y la evolución.",
+    "Ex biólogo que desarrolló poderes de manipulación de la vida, usa su conocimiento para curar y mejorar.",
+    "Héroe que emergió de una crisis de existencia, representa la importancia de valorar cada momento de vida.",
+    "Ser que puede controlar la muerte, lucha por mantener el respeto por el ciclo natural.",
+    "Ex médico forense que desarrolló poderes de manipulación de la muerte, usa su conocimiento para traer justicia a los fallecidos.",
+    "Héroe que surgió de una crisis de pérdida, representa la importancia de honrar y recordar.",
+    "Ser que puede manipular el amor, lucha por mantener la conexión y la compasión.",
+    "Ex consejero que desarrolló poderes de manipulación del amor, usa su habilidad para unir y sanar.",
+    "Héroe que emergió de una crisis de soledad, representa la importancia de la conexión humana.",
+    "Ser que puede controlar el odio, lucha por transformar la negatividad en positividad.",
+    "Ex terapeuta que desarrolló poderes de manipulación del odio, usa su conocimiento para sanar heridas emocionales.",
+    "Héroe que surgió de una crisis de conflicto, representa la importancia de la reconciliación.",
+    "Ser que puede manipular la esperanza, lucha por mantener la luz en tiempos oscuros.",
+    "Ex motivador que desarrolló poderes de manipulación de la esperanza, usa su habilidad para inspirar y levantar espíritus.",
+    "Héroe que emergió de una crisis de desesperación, representa la importancia de nunca rendirse.",
+    "Ser que puede controlar el miedo, lucha por transformar el terror en coraje.",
+    "Ex psicólogo que desarrolló poderes de manipulación del miedo, usa su conocimiento para ayudar a otros a superar sus temores.",
+    "Héroe que surgió de una crisis de terror, representa la importancia de enfrentar los miedos.",
+    "Ser que puede manipular la justicia, lucha por mantener el equilibrio y la equidad.",
+    "Ex abogado que desarrolló poderes de manipulación de la justicia, usa su conocimiento legal para defender los derechos.",
+    "Héroe que emergió de una crisis de injusticia, representa la importancia de luchar por lo que es correcto.",
+    "Ser que puede controlar la venganza, lucha por transformar el deseo de venganza en justicia.",
+    "Ex víctima que desarrolló poderes de manipulación de la venganza, usa su experiencia para prevenir que otros sufran.",
+    "Héroe que surgió de una crisis de pérdida, representa la importancia de convertir el dolor en propósito.",
+    "Ser que puede manipular la paz, lucha por mantener la armonía y la tranquilidad.",
+    "Ex mediador que desarrolló poderes de manipulación de la paz, usa su habilidad para resolver conflictos.",
+    "Héroe que emergió de una crisis de guerra, representa la importancia de la diplomacia y la comprensión.",
+    "Ser que puede controlar la guerra, lucha por mantener la estrategia y la protección.",
+    "Ex estratega militar que desarrolló poderes de manipulación de la guerra, usa su experiencia para defender sin causar daño innecesario.",
+    "Héroe que surgió de una crisis de conflicto, representa la importancia de la sabiduría en la batalla.",
+    "Ser que puede manipular la sabiduría, lucha por mantener el conocimiento y la comprensión.",
+    "Ex erudito que desarrolló poderes de manipulación de la sabiduría, usa su conocimiento para guiar y enseñar.",
+    "Héroe que emergió de una crisis de ignorancia, representa la importancia del aprendizaje continuo.",
+    "Ser que puede controlar la locura, lucha por transformar el caos en creatividad.",
+    "Ex artista que desarrolló poderes de manipulación de la locura, usa su creatividad para encontrar soluciones únicas.",
+    "Héroe que surgió de una crisis de confusión, representa la importancia de encontrar claridad en el caos.",
+    "Ser que puede manipular la fuerza, lucha por mantener el poder responsable.",
+    "Ex atleta que desarrolló poderes de manipulación de la fuerza, usa su disciplina para proteger sin abusar.",
+    "Héroe que emergió de una crisis de debilidad, representa la importancia de la fortaleza interior.",
+    "Ser que puede controlar la debilidad, lucha por transformar las limitaciones en oportunidades.",
+    "Ex terapeuta que desarrolló poderes de manipulación de la debilidad, usa su conocimiento para ayudar a otros a superar sus limitaciones.",
+    "Héroe que surgió de una crisis de vulnerabilidad, representa la importancia de aceptar y trabajar con nuestras debilidades.",
+    "Ser que puede manipular el coraje, lucha por mantener la valentía en tiempos de miedo.",
+    "Ex soldado que desarrolló poderes de manipulación del coraje, usa su experiencia para inspirar a otros a ser valientes.",
+    "Héroe que emergió de una crisis de cobardía, representa la importancia de enfrentar los desafíos con determinación.",
+    "Ser que puede controlar el honor, lucha por mantener la integridad y la dignidad.",
+    "Ex caballero que desarrolló poderes de manipulación del honor, usa su código de conducta para guiar sus acciones.",
+    "Héroe que surgió de una crisis de deshonra, representa la importancia de la rectitud moral.",
+    "Ser que puede manipular la lealtad, lucha por mantener la confianza y la fidelidad.",
+    "Ex guardián que desarrolló poderes de manipulación de la lealtad, usa su devoción para proteger a quienes confían en él.",
+    "Héroe que emergió de una crisis de traición, representa la importancia de la confianza y la lealtad.",
+    "Ser que puede controlar la verdad, lucha por mantener la honestidad y la transparencia.",
+    "Ex periodista que desarrolló poderes de manipulación de la verdad, usa su habilidad para revelar la realidad oculta.",
+    "Héroe que surgió de una crisis de mentiras, representa la importancia de la honestidad y la integridad.",
+    "Ser que puede manipular la luz, lucha por mantener la claridad y la iluminación.",
+    "Ex farero que desarrolló poderes de manipulación de la luz, usa su habilidad para guiar a otros en la oscuridad.",
+    "Héroe que emergió de una crisis de ceguera, representa la importancia de ver y ser visto.",
+    "Ser que puede controlar la oscuridad, lucha por mantener el misterio y la protección.",
+    "Ex guardián nocturno que desarrolló poderes de manipulación de la oscuridad, usa su habilidad para proteger en las sombras.",
+    "Héroe que surgió de una crisis de miedo a la oscuridad, representa la importancia de encontrar seguridad en lo desconocido.",
+    "Ser que puede manipular el sol, lucha por mantener la energía y la vitalidad.",
+    "Ex astrónomo que desarrolló poderes de manipulación solar, usa su conocimiento para mantener el equilibrio energético del sistema solar.",
+    "Héroe que emergió de una crisis de energía, representa la importancia de la vitalidad y la fuerza vital.",
+    "Ser que puede controlar la luna, lucha por mantener la intuición y la sabiduría.",
+    "Ex astrólogo que desarrolló poderes de manipulación lunar, usa su conocimiento para guiar a otros con sabiduría intuitiva.",
+    "Héroe que surgió de una crisis de iluminación, representa la importancia de la sabiduría interior.",
+    "Ser que puede manipular las estrellas, lucha por mantener la guía y la inspiración.",
+    "Ex navegante que desarrolló poderes de manipulación estelar, usa su conocimiento para guiar a otros hacia sus destinos.",
+    "Héroe que emergió de una crisis de dirección, representa la importancia de encontrar el camino correcto.",
+    "Ser que puede controlar la tierra, lucha por mantener la estabilidad y la fertilidad.",
+    "Ex agricultor que desarrolló poderes de manipulación terrestre, usa su conocimiento para nutrir y sostener la vida.",
+    "Héroe que surgió de una crisis de fundamentos, representa la importancia de tener bases sólidas.",
+    "Ser que puede manipular el viento, lucha por mantener la libertad y el movimiento.",
+    "Ex meteorólogo que desarrolló poderes de manipulación del viento, usa su conocimiento para mantener el equilibrio climático.",
+    "Héroe que emergió de una crisis de movimiento, representa la importancia de la adaptabilidad y el cambio.",
+    "Ser que puede controlar el fuego, lucha por mantener la pasión y la transformación.",
+    "Ex herrero que desarrolló poderes de manipulación del fuego, usa su habilidad para transformar y purificar.",
+    "Héroe que surgió de una crisis de destrucción, representa la importancia de la renovación y el renacimiento.",
+    "Ser que puede manipular el agua, lucha por mantener la pureza y el flujo.",
+    "Ex marinero que desarrolló poderes de manipulación acuática, usa su experiencia para mantener la pureza de los océanos.",
+    "Héroe que emergió de una crisis de purificación, representa la importancia de la limpieza y la renovación.",
+    "Ser que puede controlar el trueno, lucha por mantener el poder y la autoridad.",
+    "Ex electricista que desarrolló poderes de manipulación del trueno, usa su conocimiento para mantener el equilibrio eléctrico.",
+    "Héroe que surgió de una crisis de autoridad, representa la importancia del liderazgo responsable.",
+    "Ser que puede manipular el rayo, lucha por mantener la velocidad y la precisión.",
+    "Ex atleta que desarrolló poderes de manipulación del rayo, usa su habilidad para actuar con rapidez y precisión.",
+    "Héroe que emergió de una crisis de velocidad, representa la importancia de la eficiencia y la agilidad.",
+    "Ser que puede controlar la tormenta, lucha por mantener el poder y la renovación.",
+    "Ex meteorólogo que desarrolló poderes de manipulación de tormentas, usa su conocimiento para mantener el equilibrio climático.",
+    "Héroe que surgió de una crisis de caos, representa la importancia de encontrar orden en el desorden.",
+    "Ser que puede manipular la lluvia, lucha por mantener la fertilidad y la limpieza.",
+    "Ex agricultor que desarrolló poderes de manipulación de la lluvia, usa su conocimiento para mantener la fertilidad de la tierra.",
+    "Héroe que emergió de una crisis de sequía, representa la importancia de la abundancia y la provisión.",
+    "Ser que puede controlar la nieve, lucha por mantener la pureza y la tranquilidad.",
+    "Ex alpinista que desarrolló poderes de manipulación de la nieve, usa su experiencia para mantener la pureza de las montañas.",
+    "Héroe que surgió de una crisis de caos, representa la importancia de la paz y la serenidad.",
+    "Ser que puede manipular el hielo, lucha por mantener la preservación y la claridad.",
+    "Ex científico que desarrolló poderes de manipulación del hielo, usa su conocimiento para preservar y proteger.",
+    "Héroe que emergió de una crisis de deshielo, representa la importancia de la preservación y la memoria.",
+    "Ser que puede controlar el bosque, lucha por mantener el crecimiento y la vida.",
+    "Ex guardabosques que desarrolló poderes de manipulación forestal, usa su conocimiento para proteger y nutrir los bosques.",
+    "Héroe que surgió de una crisis de deforestación, representa la importancia de la conservación y la vida.",
+    "Ser que puede manipular la montaña, lucha por mantener la estabilidad y la fortaleza.",
+    "Ex geólogo que desarrolló poderes de manipulación montañosa, usa su conocimiento para mantener la estabilidad de la tierra.",
+    "Héroe que emergió de una crisis de inestabilidad, representa la importancia de la fortaleza y la resistencia.",
+    "Ser que puede controlar el océano, lucha por mantener la profundidad y la vida marina.",
+    "Ex oceanógrafo que desarrolló poderes de manipulación oceánica, usa su conocimiento para proteger los océanos y sus habitantes.",
+    "Héroe que surgió de una crisis de contaminación marina, representa la importancia de la pureza y la vida acuática.",
+    "Ser que puede manipular el desierto, lucha por mantener la adaptación y la supervivencia.",
+    "Ex explorador que desarrolló poderes de manipulación desértica, usa su experiencia para ayudar a otros a adaptarse a condiciones extremas.",
+    "Héroe que emergió de una crisis de aridez, representa la importancia de la adaptabilidad y la perseverancia.",
+    "Ser que puede controlar la jungla, lucha por mantener la biodiversidad y la vida salvaje.",
+    "Ex biólogo que desarrolló poderes de manipulación de la jungla, usa su conocimiento para proteger la biodiversidad.",
+    "Héroe que surgió de una crisis de extinción, representa la importancia de la preservación de la vida.",
+    "Ser que puede manipular la tundra, lucha por mantener la resistencia y la adaptación.",
+    "Ex explorador ártico que desarrolló poderes de manipulación de la tundra, usa su experiencia para ayudar a otros a sobrevivir en condiciones extremas.",
+    "Héroe que emergió de una crisis de congelación, representa la importancia de la resistencia y la adaptabilidad.",
+    "Ser que puede manipular la ciudad, lucha por mantener el progreso y la civilización.",
+    "Ex urbanista que desarrolló poderes de manipulación urbana, usa su conocimiento para mejorar la vida en las ciudades.",
+    "Héroe que emergió de una crisis de urbanización, representa la importancia del desarrollo sostenible.",
+    "Ser que puede controlar el pueblo, lucha por mantener la comunidad y la tradición.",
+    "Ex antropólogo que desarrolló poderes de manipulación comunitaria, usa su conocimiento para fortalecer los lazos sociales.",
+    "Héroe que surgió de una crisis de aislamiento, representa la importancia de la comunidad y la conexión.",
+    "Ser que puede manipular el templo, lucha por mantener la espiritualidad y la fe.",
+    "Ex sacerdote que desarrolló poderes de manipulación espiritual, usa su conocimiento para guiar a otros en su camino espiritual.",
+    "Héroe que emergió de una crisis de fe, representa la importancia de la espiritualidad y la conexión divina.",
+    "Ser que puede controlar la torre, lucha por mantener la vigilancia y la protección.",
+    "Ex guardián que desarrolló poderes de manipulación de torres, usa su habilidad para mantener la vigilancia y la seguridad.",
+    "Héroe que surgió de una crisis de vigilancia, representa la importancia de la protección y la alerta.",
+    "Ser que puede manipular el castillo, lucha por mantener la fortaleza y la nobleza.",
+    "Ex caballero que desarrolló poderes de manipulación de castillos, usa su conocimiento para mantener la fortaleza y la protección.",
+    "Héroe que emergió de una crisis de defensa, representa la importancia de la fortaleza y la protección.",
+    "Ser que puede controlar el palacio, lucha por mantener la elegancia y la autoridad.",
+    "Ex noble que desarrolló poderes de manipulación de palacios, usa su conocimiento para mantener la elegancia y el liderazgo.",
+    "Héroe que surgió de una crisis de liderazgo, representa la importancia de la autoridad responsable.",
+    "Ser que puede manipular la cueva, lucha por mantener el misterio y la protección.",
+    "Ex espeleólogo que desarrolló poderes de manipulación de cuevas, usa su conocimiento para explorar y proteger los secretos subterráneos.",
+    "Héroe que emergió de una crisis de ocultamiento, representa la importancia del misterio y la protección.",
+    "Ser que puede controlar el inframundo, lucha por mantener el equilibrio entre vida y muerte.",
+    "Ex psicopompo que desarrolló poderes de manipulación del inframundo, usa su conocimiento para mantener el equilibrio entre los reinos.",
+    "Héroe que emergió de una crisis de muerte, representa la importancia de honrar el ciclo de la vida.",
+    "Ser que puede manipular el cielo, lucha por mantener la libertad y la elevación.",
+    "Ex piloto que desarrolló poderes de manipulación celestial, usa su experiencia para mantener la libertad de los cielos.",
+    "Héroe que emergió de una crisis de limitación, representa la importancia de la libertad y la trascendencia.",
+    "Ser que puede controlar el infierno, lucha por mantener la justicia y el castigo.",
+    "Ex juez que desarrolló poderes de manipulación infernal, usa su conocimiento para mantener la justicia y el orden.",
+    "Héroe que surgió de una crisis de maldad, representa la importancia de la justicia y la rectitud.",
+    "Ser que puede manipular el purgatorio, lucha por mantener la purificación y la redención.",
+    "Ex consejero que desarrolló poderes de manipulación del purgatorio, usa su conocimiento para ayudar a otros en su proceso de purificación.",
+    "Héroe que emergió de una crisis de culpa, representa la importancia de la redención y el perdón.",
+    "Ser que puede controlar el limbo, lucha por mantener la transición y el cambio.",
+    "Ex guía espiritual que desarrolló poderes de manipulación del limbo, usa su conocimiento para ayudar a otros en sus transiciones.",
+    "Héroe que surgió de una crisis de indecisión, representa la importancia de la claridad y la dirección.",
+    "Ser que puede manipular el nirvana, lucha por mantener la iluminación y la paz.",
+    "Ex monje que desarrolló poderes de manipulación del nirvana, usa su conocimiento para guiar a otros hacia la iluminación.",
+    "Héroe que emergió de una crisis de confusión, representa la importancia de la claridad mental y la paz interior.",
+    "Ser que puede controlar el valhalla, lucha por mantener el honor y la gloria.",
+    "Ex guerrero que desarrolló poderes de manipulación del valhalla, usa su conocimiento para mantener el honor en la batalla.",
+    "Héroe que surgió de una crisis de deshonra, representa la importancia del honor y la gloria.",
+    "Ser que puede manipular el elíseo, lucha por mantener la felicidad y la recompensa.",
+    "Ex héroe que desarrolló poderes de manipulación del elíseo, usa su conocimiento para recompensar a los justos.",
+    "Héroe que emergió de una crisis de injusticia, representa la importancia de la recompensa y la felicidad.",
+    "Ser que puede controlar el tártaro, lucha por mantener el castigo y la justicia.",
+    "Ex juez que desarrolló poderes de manipulación del tártaro, usa su conocimiento para castigar a los malvados.",
+    "Héroe que surgió de una crisis de impunidad, representa la importancia del castigo justo.",
+    "Ser que puede manipular el asgard, lucha por mantener la divinidad y el poder.",
+    "Ex dios que desarrolló poderes de manipulación de asgard, usa su conocimiento para mantener el orden divino.",
+    "Héroe que emergió de una crisis de mortalidad, representa la importancia de la trascendencia y el poder divino.",
+    "Ser que puede controlar el olimpo, lucha por mantener la sabiduría y la autoridad.",
+    "Ex olímpico que desarrolló poderes de manipulación del olimpo, usa su conocimiento para mantener la sabiduría y la autoridad divina.",
+    "Héroe que surgió de una crisis de ignorancia, representa la importancia de la sabiduría y el conocimiento divino.",
+    "Ser que puede manipular la atlántida, lucha por mantener el conocimiento y la tecnología.",
+    "Ex atlante que desarrolló poderes de manipulación de atlántida, usa su conocimiento para preservar la sabiduría antigua.",
+    "Héroe que emergió de una crisis de pérdida de conocimiento, representa la importancia de preservar la sabiduría.",
+    "Ser que puede controlar la lemuria, lucha por mantener la espiritualidad y la conexión.",
+    "Ex lemuriano que desarrolló poderes de manipulación de lemuria, usa su conocimiento para mantener la conexión espiritual.",
+    "Héroe que surgió de una crisis de desconexión, representa la importancia de la conexión espiritual.",
+    "Ser que puede manipular mu, lucha por mantener la armonía y el equilibrio.",
+    "Ex habitante de mu que desarrolló poderes de manipulación de mu, usa su conocimiento para mantener la armonía universal.",
+    "Héroe que emergió de una crisis de desequilibrio, representa la importancia de la armonía y el equilibrio.",
+    "Ser que puede controlar hyperborea, lucha por mantener la pureza y la perfección.",
+    "Ex hiperbóreo que desarrolló poderes de manipulación de hyperborea, usa su conocimiento para mantener la pureza y la perfección.",
+    "Héroe que surgió de una crisis de corrupción, representa la importancia de la pureza y la perfección.",
+    "Ser que puede manipular agartha, lucha por mantener la sabiduría interior y la iluminación.",
+    "Ex agarthiano que desarrolló poderes de manipulación de agartha, usa su conocimiento para guiar a otros hacia la iluminación interior.",
+    "Héroe que emergió de una crisis de oscuridad interior, representa la importancia de la iluminación y la sabiduría interior.",
+    "Ser que puede controlar shambhala, lucha por mantener la paz y la armonía.",
+    "Ex habitante de shambhala que desarrolló poderes de manipulación de shambhala, usa su conocimiento para mantener la paz y la armonía universal.",
+    "Héroe que surgió de una crisis de conflicto, representa la importancia de la paz y la armonía.",
+    "Ser que puede manipular avalon, lucha por mantener la magia y el misterio.",
+    "Ex habitante de avalon que desarrolló poderes de manipulación de avalon, usa su conocimiento para mantener la magia y el misterio.",
+    "Héroe que emergió de una crisis de pérdida de magia, representa la importancia de la magia y el misterio.",
+    "Ser que puede controlar camelot, lucha por mantener el honor y la nobleza.",
+    "Ex caballero de camelot que desarrolló poderes de manipulación de camelot, usa su conocimiento para mantener el honor y la nobleza.",
+    "Héroe que surgió de una crisis de deshonra, representa la importancia del honor y la nobleza.",
+    "Ser que puede manipular el dorado, lucha por mantener la riqueza y la abundancia.",
+    "Ex habitante de el dorado que desarrolló poderes de manipulación de el dorado, usa su conocimiento para mantener la riqueza y la abundancia.",
+    "Héroe que emergió de una crisis de pobreza, representa la importancia de la riqueza y la abundancia.",
+    "Ser que puede controlar shangri-la, lucha por mantener la paz y la longevidad.",
+    "Ex habitante de shangri-la que desarrolló poderes de manipulación de shangri-la, usa su conocimiento para mantener la paz y la longevidad.",
+    "Héroe que surgió de una crisis de mortalidad, representa la importancia de la paz y la longevidad.",
+    "Ser que puede manipular xanadu, lucha por mantener la belleza y la inspiración.",
+    "Ex habitante de xanadu que desarrolló poderes de manipulación de xanadu, usa su conocimiento para mantener la belleza y la inspiración.",
+    "Héroe que emergió de una crisis de fealdad, representa la importancia de la belleza y la inspiración.",
+    "Ser que puede controlar el edén, lucha por mantener la inocencia y la pureza.",
+    "Ex habitante del edén que desarrolló poderes de manipulación del edén, usa su conocimiento para mantener la inocencia y la pureza.",
+    "Héroe que surgió de una crisis de corrupción, representa la importancia de la inocencia y la pureza.",
+    "Ser que puede manipular el paraíso, lucha por mantener la felicidad y la perfección.",
+    "Ex habitante del paraíso que desarrolló poderes de manipulación del paraíso, usa su conocimiento para mantener la felicidad y la perfección.",
+    "Héroe que emergió de una crisis de infelicidad, representa la importancia de la felicidad y la perfección.",
+    "Ser que puede controlar la utopía, lucha por mantener la perfección y la armonía.",
+    "Ex habitante de la utopía que desarrolló poderes de manipulación de la utopía, usa su conocimiento para mantener la perfección y la armonía.",
+    "Héroe que emergió de una crisis de imperfección, representa la importancia de la perfección y la armonía.",
+    "Ser que puede manipular la distopía, lucha por mantener la resistencia y la esperanza.",
+    "Ex habitante de la distopía que desarrolló poderes de manipulación de la distopía, usa su conocimiento para mantener la resistencia y la esperanza en tiempos oscuros.",
+    "Héroe que surgió de una crisis de desesperación, representa la importancia de la resistencia y la esperanza.",
+    "Ser que puede controlar el apocalipsis, lucha por mantener la supervivencia y la reconstrucción.",
+    "Ex superviviente del apocalipsis que desarrolló poderes de manipulación del apocalipsis, usa su experiencia para ayudar a otros a sobrevivir y reconstruir.",
+    "Héroe que emergió de una crisis de destrucción, representa la importancia de la supervivencia y la reconstrucción.",
+    "Ser que puede manipular el armagedón, lucha por mantener la justicia final y el equilibrio.",
+    "Ex guerrero del armagedón que desarrolló poderes de manipulación del armagedón, usa su experiencia para mantener la justicia final y el equilibrio cósmico.",
+    "Héroe que surgió de una crisis de desequilibrio cósmico, representa la importancia de la justicia final y el equilibrio.",
+    "Ser que puede controlar el ragnarök, lucha por mantener el renacimiento y la renovación.",
+    "Ex participante del ragnarök que desarrolló poderes de manipulación del ragnarök, usa su experiencia para facilitar el renacimiento y la renovación del mundo.",
+    "Héroe que emergió de una crisis de destrucción total, representa la importancia del renacimiento y la renovación."
+  ]
+};
+
+/* ---------- Estado de la hoja ---------- */
+let sheet = {
+  name: "Gamma Jack",
+  level: 1,
+  rank: "A",
+  faction: "NSA",
+  avatarDataURL: "", // data url
+  attributes: {
+    strength: 60,
+    endurance: 40,
+    intelligence: 70,
+    agility: 55,
+    indestructibility: 20
+  },
+  powers: [
+    "Controlled Radiation Burst",
+    "From focused burns to complete disintegration"
+  ],
+  personality: [
+    "Originally known as 'Handsome Jack'",
+    "A favorite of the ladies"
+  ],
+  skills: [], // {name,desc,cost}
+  story: "" // historia del héroe
+};
+
+/* ---------- Utility ---------- */
+const qs = sel => document.querySelector(sel);
+const qsa = sel => document.querySelectorAll(sel);
+
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+/* ---------- Avatar placeholder (SVG with iniciales) ---------- */
+function makeAvatarDataURL(name){
+  const initials = (name || "??").split(/\s+/).map(s=>s[0]).slice(0,2).join("").toUpperCase() || "S";
+  const hue = randInt(0,360);
+  const bg1 = `hsl(${hue} 70% 55%)`;
+  const bg2 = `hsl(${(hue+50)%360} 70% 45%)`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512'>
+    <defs>
+      <linearGradient id='g' x1='0' x2='1'>
+        <stop offset='0' stop-color='${bg1}' />
+        <stop offset='1' stop-color='${bg2}' />
+      </linearGradient>
+    </defs>
+    <rect width='100%' height='100%' rx='40' fill='url(#g)'/>
+    <text x='50%' y='52%' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI, Roboto, Arial' font-size='160' font-weight='800' fill='#02121a'>${initials}</text>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+/* ---------- DOM references ---------- */
+const avatarImg = qs("#avatarImg");
+const nameEl = qs("#name");
+const levelEl = qs("#level");
+const rankEl = qs("#rank");
+const factionEl = qs("#faction");
+const attributesEl = qs("#attributes");
+const powersContainer = qs("#powersContainer");
+const personalityContainer = qs("#personalityContainer");
+const powerInput = qs("#powerInput");
+const addPowerBtn = qs("#addPower");
+const personInput = qs("#personInput");
+const addPersonBtn = qs("#addPerson");
+const storyText = qs("#storyText");
+const generateStoryBtn = qs("#generateStory");
+
+const skillName = qs("#skillName");
+const skillDesc = qs("#skillDesc");
+const skillCost = qs("#skillCost");
+const addSkillBtn = qs("#addSkill");
+const skillsContainer = qs("#skillsContainer");
+const skillCountEl = qs("#skillCount");
+const skillMaxEl = qs("#skillMax");
+const levelLabel = qs("#levelLabel");
+
+/* ---------- Attribute fields definition ---------- */
+const ATTRS = [
+  {key:"strength", label:"Strength"},
+  {key:"endurance", label:"Endurance"},
+  {key:"intelligence", label:"Intelligence"},
+  {key:"agility", label:"Agility"},
+  {key:"indestructibility", label:"Indestructibility"}
+];
+
+/* ---------- Render functions ---------- */
+function renderAttributes(){
+  attributesEl.innerHTML = "";
+  ATTRS.forEach(a=>{
+    const value = clamp(sheet.attributes[a.key] ?? 0, 0, 100);
+    const row = document.createElement("div");
+    row.className = "attr-row";
+    row.innerHTML = `
+      <div class="attr-label">${a.label}</div>
+      <div class="bar-wrap">
+        <div class="bar"><i data-attr="${a.key}"></i></div>
+        <div class="bar-value"><input type="number" data-input="${a.key}" value="${value}" min="0" max="100" style="background:transparent;border:none;color:var(--text);width:60px;text-align:right"></div>
+      </div>
+    `;
+    attributesEl.appendChild(row);
+    // set initial width
+    const barFill = row.querySelector("i");
+    barFill.style.width = value + "%";
+    const numInput = row.querySelector("input[data-input]");
+    numInput.addEventListener("change", e=>{
+      const v = clamp(parseInt(e.target.value)||0,0,100);
+      sheet.attributes[a.key] = v;
+      barFill.style.width = v + "%";
+      e.target.value = v;
+    });
+  });
+}
+
+function renderPowers(){
+  powersContainer.innerHTML = "";
+  sheet.powers.forEach((p,i)=>{
+    const item = document.createElement("div");
+    item.className = "list-item";
+    item.innerHTML = `
+      <textarea rows="2" data-power-index="${i}">${p}</textarea>
+      <div class="list-actions">
+        <button data-del-power="${i}">Eliminar</button>
+      </div>
+    `;
+    powersContainer.appendChild(item);
+  });
+
+  // attach events
+  powersContainer.querySelectorAll("textarea[data-power-index]").forEach(t=>{
+    t.addEventListener("input", e=>{
+      const i = Number(e.target.dataset.powerIndex);
+      sheet.powers[i] = e.target.value;
+    });
+  });
+  powersContainer.querySelectorAll("button[data-del-power]").forEach(b=>{
+    b.addEventListener("click", e=>{
+      const i = Number(e.target.dataset.delPower);
+      sheet.powers.splice(i,1);
+      renderPowers();
+    });
+  });
+}
+
+function renderPersonality(){
+  personalityContainer.innerHTML = "";
+  sheet.personality.forEach((p,i)=>{
+    const item = document.createElement("div");
+    item.className = "list-item";
+    item.innerHTML = `
+      <input type="text" data-person-index="${i}" value="${p}">
+      <div class="list-actions">
+        <button data-del-person="${i}">Eliminar</button>
+      </div>
+    `;
+    personalityContainer.appendChild(item);
+  });
+
+  personalityContainer.querySelectorAll("input[data-person-index]").forEach(inp=>{
+    inp.addEventListener("input", e=>{
+      const i = Number(e.dataset.personIndex);
+      sheet.personality[i] = e.target.value;
+    });
+  });
+  personalityContainer.querySelectorAll("button[data-del-person]").forEach(b=>{
+    b.addEventListener("click", e=>{
+      const i = Number(e.dataset.delPerson);
+      sheet.personality.splice(i,1);
+      renderPersonality();
+    });
+  });
+}
+
+/* ---------- Skills logic ---------- */
+function maxSkillsForLevel(level){
+  // regla: empezamos con 2 en nivel 1, y sumar +2 cada nivel OR usar formula
+  // mejor: max = Math.floor(level * 1.5) + 1 (ajustable)
+  return Math.min(100, Math.floor(level * 1.5) + 1);
+}
+
+function renderSkills(){
+  skillsContainer.innerHTML = "";
+  const max = maxSkillsForLevel(sheet.level);
+  skillCountEl.textContent = sheet.skills.length;
+  skillMaxEl.textContent = max;
+  levelLabel.textContent = sheet.level;
+
+  sheet.skills.forEach((s, idx)=>{
+    const div = document.createElement("div");
+    div.className = "skill-item";
+    div.innerHTML = `
+      <div style="flex:1">
+        <input type="text" data-skill-name="${idx}" value="${s.name}" placeholder="Nombre">
+        <textarea rows="2" data-skill-desc="${idx}" placeholder="Descripción">${s.desc}</textarea>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <div class="skill-meta">
+          <input type="number" min="0" data-skill-cost="${idx}" value="${s.cost}" style="width:64px;border-radius:6px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:6px">
+          <div class="small">turnos</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button data-skill-up="${idx}">▲</button>
+          <button data-skill-down="${idx}">▼</button>
+          <button data-skill-del="${idx}">Eliminar</button>
+        </div>
+      </div>
+    `;
+    skillsContainer.appendChild(div);
+  });
+
+  // events
+  skillsContainer.querySelectorAll("input[data-skill-name]").forEach(el=>{
+    el.addEventListener("input", e=>{
+      const i = Number(e.dataset.skillName);
+      sheet.skills[i].name = e.value;
+    });
+  });
+  skillsContainer.querySelectorAll("textarea[data-skill-desc]").forEach(el=>{
+    el.addEventListener("input", e=>{
+      const i = Number(e.dataset.skillDesc);
+      sheet.skills[i].desc = e.value;
+    });
+  });
+  skillsContainer.querySelectorAll("input[data-skill-cost]").forEach(el=>{
+    el.addEventListener("change", e=>{
+      const i = Number(e.dataset.skillCost);
+      sheet.skills[i].cost = Math.max(0, parseInt(e.value) || 0);
+      e.value = sheet.skills[i].cost;
+    });
+  });
+  skillsContainer.querySelectorAll("button[data-skill-del]").forEach(b=>{
+    b.addEventListener("click", e=>{
+      const i = Number(e.dataset.skillDel);
+      sheet.skills.splice(i,1);
+      renderSkills();
+    });
+  });
+  skillsContainer.querySelectorAll("button[data-skill-up]").forEach(b=>{
+    b.addEventListener("click", e=>{
+      const i = Number(e.dataset.skillUp);
+      if(i>0){ [sheet.skills[i-1], sheet.skills[i]] = [sheet.skills[i], sheet.skills[i-1]]; renderSkills(); }
+    });
+  });
+  skillsContainer.querySelectorAll("button[data-skill-down]").forEach(b=>{
+    b.addEventListener("click", e=>{
+      const i = Number(e.dataset.skillDown);
+      if(i < sheet.skills.length-1){ [sheet.skills[i+1], sheet.skills[i]] = [sheet.skills[i], sheet.skills[i+1]]; renderSkills(); }
+    });
+  });
+}
+
+function renderStory(){
+  storyText.value = sheet.story || "";
+}
+
+/* ---------- Sync UI <> sheet ---------- */
+function populateFromSheet(){
+  nameEl.textContent = sheet.name;
+  levelEl.value = sheet.level;
+  rankEl.value = sheet.rank;
+  factionEl.value = sheet.faction;
+  avatarImg.src = sheet.avatarDataURL || makeAvatarDataURL(sheet.name);
+
+  renderAttributes();
+  renderPowers();
+  renderPersonality();
+  renderStory();
+  renderSkills();
+}
+
+function readFromUI(){
+  sheet.name = nameEl.textContent.trim() || "Unknown";
+  sheet.level = clamp(parseInt(levelEl.value) || 1, 1, 100);
+  sheet.rank = rankEl.value;
+  sheet.faction = factionEl.value;
+  // attributes handled inline via handlers
+}
+
+/* ---------- Random generator ---------- */
+function generateRandomSheet(){
+  const name = pick(DB.names);
+  sheet.name = name;
+  sheet.level = randInt(1, 12);
+  sheet.rank = ["S","A","B","C","D"][Math.floor(Math.random()*4)];
+  sheet.faction = pick(DB.factions);
+  sheet.avatarDataURL = makeAvatarDataURL(name);
+
+  // attributes randomized but balanced
+  const base = 30 + Math.floor(sheet.level * 3);
+  const remaining = 220 + sheet.level * 8;
+  // distribute random points among attributes
+  const attrs = {};
+  let pool = remaining;
+  ATTRS.forEach((a,i)=>{
+    const take = Math.floor(Math.random() * (pool / (ATTRS.length - i) * 0.9)) + base/ATTRS.length;
+    attrs[a.key] = clamp(Math.floor(take), 5, 100);
+    pool -= attrs[a.key];
+  });
+  // normalize any negative leftovers
+  ATTRS.forEach(a=>{
+    attrs[a.key] = clamp(attrs[a.key], 5, 100);
+  });
+  sheet.attributes = attrs;
+
+  // powers random pick 1-4
+  const pcount = randInt(1,4);
+  sheet.powers = [];
+  const chosen = new Set();
+  for(let i=0;i<pcount;i++){
+    let p = pick(DB.powers);
+    let attempts=0;
+    while(chosen.has(p) && attempts<20){ p = pick(DB.powers); attempts++; }
+    chosen.add(p);
+    sheet.powers.push(p);
+  }
+
+  // personality pick 2-3
+  sheet.personality = [];
+  let persCount = randInt(1,3);
+  const chosenP = new Set();
+  for(let i=0;i<persCount;i++){
+    let p = pick(DB.personality);
+    let attempts=0;
+    while(chosenP.has(p) && attempts<20){ p = pick(DB.personality); attempts++; }
+    chosenP.add(p);
+    sheet.personality.push(p);
+  }
+
+  // skills start empty (as requested)
+  sheet.skills = [];
+
+  // generate random story
+  sheet.story = pick(DB.stories);
+
+  populateFromSheet();
+}
+
+/* ---------- Export / Import ---------- */
+function exportToJSON(){
+  // ensure we read current UI
+  readFromUI();
+  // include inline avatar
+  const data = JSON.stringify(sheet, null, 2);
+  const blob = new Blob([data], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (sheet.name || "super") + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function importFromJSONText(jsonText){
+  try{
+    const obj = JSON.parse(jsonText);
+    // basic validation and fill missing
+    sheet = Object.assign({
+      name:"Unknown",
+      level:1,
+      rank:"A",
+      faction:"Independent",
+      avatarDataURL:"",
+      attributes:{},
+      powers:[],
+      personality:[],
+      skills:[],
+      story:""
+    }, obj);
+    // ensure attributes have all keys
+    ATTRS.forEach(a=>{
+      sheet.attributes[a.key] = clamp(Number(sheet.attributes[a.key]) || 0, 0, 100);
+    });
+    sheet.level = clamp(Number(sheet.level) || 1, 1, 100);
+    if(!sheet.avatarDataURL) sheet.avatarDataURL = makeAvatarDataURL(sheet.name);
+    populateFromSheet();
+    alert("Hoja importada correctamente.");
+  }catch(err){
+    alert("Error al importar JSON: " + err.message);
+  }
+}
+
+/* ---------- Local storage ---------- */
+const LS_KEY = "super_sheet_v1";
+function saveToLocal(){
+  readFromUI();
+  localStorage.setItem(LS_KEY, JSON.stringify(sheet));
+  alert("Guardado en navegador.");
+}
+function loadFromLocal(){
+  const txt = localStorage.getItem(LS_KEY);
+  if(!txt){ alert("No hay hoja guardada en el navegador."); return; }
+  importFromJSONText(txt);
+}
+
+/* ---------- File inputs ---------- */
+qs("#importFile").addEventListener("change", e=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    importFromJSONText(ev.target.result);
+  };
+  reader.readAsText(f);
+  e.target.value = "";
+});
+
+qs("#imgFile").addEventListener("change", e=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    sheet.avatarDataURL = ev.target.result;
+    avatarImg.src = sheet.avatarDataURL;
+  };
+  reader.readAsDataURL(f);
+  e.target.value = "";
+});
+
+/* ---------- Buttons ---------- */
+qs("#genBtn").addEventListener("click", generateRandomSheet);
+qs("#exportBtn").addEventListener("click", exportToJSON);
+qs("#saveLocal").addEventListener("click", saveToLocal);
+qs("#loadLocal").addEventListener("click", loadFromLocal);
+qs("#importBtn").addEventListener("click", ()=>qs("#importFile").click());
+qs("#uploadImg").addEventListener("click", ()=>qs("#imgFile").click());
+qs("#resetBtn").addEventListener("click", ()=>{
+  if(confirm("Restablecer la hoja a valores por defecto?")) {
+    sheet = {
+      name: "Gamma Jack",
+      level:1,
+      rank:"A",
+      faction:"NSA",
+      avatarDataURL: makeAvatarDataURL("Gamma Jack"),
+      attributes:{strength:60,endurance:40,intelligence:70,agility:55,indestructibility:20},
+      powers: ["Controlled Radiation Burst","From focused burns to complete disintegration"],
+      personality: ["Originally known as 'Handsome Jack'","A favorite of the ladies"],
+      skills:[],
+      story: ""
+    };
+    populateFromSheet();
+  }
+});
+
+/* add power / personality */
+addPowerBtn.addEventListener("click", ()=>{
+  const v = powerInput.value.trim();
+  if(!v) {
+    // Si no hay texto, agregar un poder aleatorio
+    const randomPower = DB.powers[Math.floor(Math.random() * DB.powers.length)];
+    sheet.powers.push(randomPower);
+  } else {
+    // Si hay texto, usar el texto ingresado
+    sheet.powers.push(v);
+  }
+  powerInput.value = "";
+  renderPowers();
+});
+addPersonBtn.addEventListener("click", ()=>{
+  const v = personInput.value.trim();
+  if(!v) return;
+  sheet.personality.push(v);
+  personInput.value = "";
+  renderPersonality();
+});
+
+/* add skill */
+addSkillBtn.addEventListener("click", ()=>{
+  const name = skillName.value.trim();
+  const desc = skillDesc.value.trim();
+  const cost = Math.max(0, parseInt(skillCost.value)||0);
+  const max = maxSkillsForLevel(sheet.level);
+  if(!name){
+    alert("La habilidad necesita un nombre.");
+    return;
+  }
+  if(sheet.skills.length >= max){
+    alert("Has alcanzado la capacidad máxima de habilidades para este nivel.");
+    return;
+  }
+  sheet.skills.push({name, desc, cost});
+  skillName.value = ""; skillDesc.value = ""; skillCost.value = 1;
+  renderSkills();
+});
+
+/* attributes edits managed in render function */
+/* sync some UI events */
+nameEl.addEventListener("input", ()=>{ sheet.name = nameEl.textContent.trim(); });
+levelEl.addEventListener("change", ()=>{
+  sheet.level = clamp(parseInt(levelEl.value)||1,1,100);
+  renderSkills();
+});
+rankEl.addEventListener("change", ()=> sheet.rank = rankEl.value);
+factionEl.addEventListener("change", ()=> sheet.faction = factionEl.value);
+
+/* story events */
+storyText.addEventListener("input", ()=>{ sheet.story = storyText.value; });
+generateStoryBtn.addEventListener("click", ()=>{
+  sheet.story = pick(DB.stories);
+  renderStory();
+});
+
+/* quick export button duplicate */
+qs("#downloadJSON").addEventListener("click", exportToJSON);
+
+/* initialize */
+(function init(){
+  // if there's a saved local, load it silently
+  const saved = localStorage.getItem(LS_KEY);
+  if(saved){
+    try{
+      const obj = JSON.parse(saved);
+      // If it's valid, use it
+      if(obj && obj.name) { sheet = obj; if(!sheet.avatarDataURL) sheet.avatarDataURL = makeAvatarDataURL(sheet.name); }
+    }catch(e){}
+  } else {
+    // default avatar
+    sheet.avatarDataURL = makeAvatarDataURL(sheet.name);
+  }
+  populateFromSheet();
+})();
+</script>
+</body>
+</html>
